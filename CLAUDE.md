@@ -5,19 +5,19 @@ Mission and repository boundaries
 - Keep inference, AI agents, task routing, and MCP in jamswift-ai-core; TCP/JSON protocols, command validation, and the gateway ROS adapter in jamswift-robot-bridge; overall architecture and standards in jamswift-lab.
 - Robotics must remain entirely virtual. Do not connect physical robots, purchase components, or introduce physical-hardware dependencies.
 Team and language
-- JamSwiftDev (Project Owner) reviews code quality, validates simulations and tests, approves changes and merges, and makes final decisions.
+- Project Owner: reviews code quality, validates simulations and tests, approves changes, performs every Git and GitHub write operation, and makes final decisions.
 - ChatGPT (Technical Lead/PM) owns architecture, research, project planning, acceptance criteria, GitHub tracking, and technical guidance.
-- Claude Code (Senior Software Engineer) implements assigned features, launch/configuration changes, tests, fixes, integrations, and prepares PRs.
+- Claude Code (Senior Software Engineer) implements assigned features, launch/configuration changes, tests, fixes, and integrations, and drafts commit messages for owner review.
 - Approved local AI agents may assist with logs, tests, simulated telemetry, docs, and suggestions; validate their output before use.
 - Use English for code, commits, identifiers, and technical documentation; explain decisions to the owner in Spanish.
 Development workflow
 1. Read the assigned GitHub issue, dependencies, acceptance criteria, existing files, and applicable instructions.
-2. Inspect git status, the local environment, and current ROS 2/Webots configuration. Propose scope, dependencies, files, and tests; obtain owner approval before implementing code changes.
-3. Use a dedicated feature branch. Never edit or push directly to main; preserve unrelated and uncommitted work.
+2. Inspect git status (read-only), the local environment, and current ROS 2/Webots configuration without launching or changing it. Propose scope, dependencies, files, and tests; obtain owner approval before implementing code changes.
+3. Work directly on main. Owner decision: no feature branches and no mandatory pull requests until a stable base exists; a main -> test -> dev branch flow may be introduced later by the Project Owner. Never create or switch branches, and preserve unrelated and uncommitted work.
 4. Make the smallest maintainable change within the approved issue. Do not silently modify other repositories, duplicate issues, rewrite history, or expand scope.
 5. Run applicable checks and report actual results. Document reproducible simulation and verification steps, including prerequisites, limitations, and failures.
-6. Present the diff, test evidence, and risks; use Conventional Commits and prepare a PR referencing the issue.
-7. Do not merge, close issues, change project statuses, or release versions without owner approval. Use Semantic Versioning.
+6. Present the diff, test evidence, and risks. Suggest git add/commit/push commands with a Conventional Commit message ending in "Refs #<issue>"; the Project Owner reviews and runs them.
+7. The Project Owner alone stages, commits, pushes, merges, closes issues, changes project statuses, and releases versions. Use Semantic Versioning.
 Known environment and compatibility
 - Windows 11 hosts Webots; WSL2 Ubuntu 24.04 hosts ROS 2 Jazzy and ROS 2 commands. Target Python 3.12.
 - Hardware: AMD Radeon RX 9070 XT (16 GB VRAM), 32 GB RAM, NVMe SSD. Local AI uses Vulkan llama.cpp; do not suggest CUDA.
@@ -43,6 +43,7 @@ Testing and evidence
 - Keep general CI on GitHub-hosted runners with least-privilege permissions, full commit SHA pins for Actions, and no automatic merges. Do not require a GPU, local model, or owner PC runner for general CI.
 - Report simulated behavior, measured data, commands, and exact failures. Never invent results or present unverified robot behavior as working.
 Current milestone
+- RB-01 (jamswift-robotics issue #1): read-only ROS 2 diagnostic tool (robotics_diagnostics 0.1.0) with unit tests on canned output, runtime verification documentation, and CI. Implemented; GitHub-hosted CI run 50447204846 on commit 1176db2 passed on Ubuntu and Windows. The tool has not been run against a live ROS 2 graph; owner runtime evidence is pending.
 - First, preserve and revalidate the existing virtual e-puck demonstration and document the environment when an issue authorizes it.
 - Coordinate Robot Bridge adapter integration with jamswift-robot-bridge#6; the bridge owns the gateway adapter and protocol, while this repository owns simulation behavior and robotics interfaces.
 - End-to-end AI → TCP/JSON bridge → ROS 2 → Webots motion has not been validated. Do not describe it as complete.

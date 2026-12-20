@@ -7,7 +7,7 @@ All robotics in this lab is virtual. No physical robot is connected.
 
 | Capability | Status |
 | --- | --- |
-| Read-only ROS 2 diagnostic tool (`robotics_diagnostics`) | Implemented (unit tests with canned output); not yet run against a live graph |
+| Read-only ROS 2 diagnostic tool (`robotics_diagnostics`, RB-01, issue #1) | Implemented (unit tests with canned output); not yet run against a live graph |
 | Runtime verification procedure | Implemented as documentation; owner execution pending |
 | ROS 2 Jazzy on WSL2 Ubuntu 24.04 | Demonstrated earlier; Unverified on current baseline |
 | Webots R2027a on Windows 11 | Reported; Unverified |
@@ -44,7 +44,8 @@ pytest
 ```
 
 The tests use canned `ros2` output and never call ROS 2. GitHub Actions runs the
-same checks on Ubuntu and Windows ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+same checks on Ubuntu and Windows ([.github/workflows/ci.yml](.github/workflows/ci.yml));
+run 50447204846 on commit 1176db2 passed on both. CI does not exercise ROS 2 or Webots.
 
 ## Running the diagnostic tool (owner, inside WSL2)
 
